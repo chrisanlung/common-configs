@@ -1,0 +1,146 @@
+
+app:
+  : YourAppName
+  mode: Production
+
+transport:
+  client:
+    rest:
+      insecureSkipVerify: false
+
+  server:
+    rest:
+      port:
+        http: 8080
+        https: 8443
+    grpc:
+      port:
+        http: 50051
+        https: 5443
+    graphQL:
+      port:
+        http: 8081
+        https: 8444
+
+cors:
+  pattern: "*"
+  allowOrigins:
+    - http://example.com
+    - https://example.com
+  allowMethods:
+    - GET
+    - POST
+  allowHeaders:
+    - Content-Type
+  exposeHeaders:
+    - X-Custom-Header
+  allowCredentials: true
+  maxAge: 3600
+  disabled: false
+
+database:
+  db1:
+    driver: mysql
+    address: localhost:3306
+    database: mydb
+    user: user1
+    password: secret1
+    conn:
+      maxIdle: 10
+      maxOpen: 100
+      maxLifeTime: 3600
+  db2:
+    driver: postgres
+    address: localhost:5432
+    database: anotherdb
+    user: user2
+    password: secret2
+    conn:
+      maxIdle: 5
+      maxOpen: 50
+      maxLifeTime: 1800
+
+redis:
+  mode: single
+  network: tcp
+  addr: localhost:6379
+  user: redisuser
+  password: redispassword
+  db: 0
+  maxRetries: 3
+  minRetryBackoff: 8ms
+  maxRetryBackoff: 512ms
+  dialTimeout: 5s
+  readTimeout: 3s
+  writeTimeout: 3s
+  poolFIFO: true
+  poolSize: 10
+  poolTimeout: 4s
+  minIdleConns: 5
+  maxIdleConns: 10
+  connMaxIdleTime: 300s
+  connMaxLifetime: 0s
+  disabled: false
+
+log:
+  level: info
+  file:
+    LogFile:
+      File: /var/log/yourapp.log
+      MaxSize: 100
+      MaxBackups: 3
+      MaxAge: 28
+      Compress: true
+    enabled: true
+  localRun: false
+
+otel:
+  trace:
+    exporter:
+      type: otlp
+      otlp:
+        grpc:
+          address: localhost:4317
+          timeout: 5
+          clientMaxReceiveMessageSize: 1048576
+        disabled: false
+
+  metric:
+    instrumentationName: your-app
+    exporter:
+      type: otlp
+      otlp:
+        grpc:
+          address: localhost:4318
+          timeout: 5
+          clientMaxReceiveMessageSize: 1048576
+        disabled: false
+  disabled: false
+
+google:
+  credential: /path/to/google/credential.json
+  cloud:
+    oauth2:
+      verification:
+        - aud: audience1
+          email: email1@example.com
+          sub: subject1
+        - aud: audience2
+          email: email2@example.com
+          sub: subject2
+  firebase:
+    messaging:
+      disabled: false
+
+zeebe:
+  address: localhost:26500
+  clientId: yourClientId
+  clientSecret: yourClientSecret
+  authorizationServerURL: https://your-auth-server.com
+
+elasticSearch:
+  test:
+    addresses:
+      - http://localhost:9200
+    user: esuser
+    password: espassword
